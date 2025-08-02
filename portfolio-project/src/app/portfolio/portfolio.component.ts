@@ -49,7 +49,7 @@ interface Project {
 
 @Component({
   selector: 'app-portfolio',
-  standalone: true,
+  //standalone: true,
   imports: [CommonModule, ProjectCardComponent],
   templateUrl: './portfolio.component.html',
   styleUrls: ['./portfolio.component.scss']

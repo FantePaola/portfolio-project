@@ -9,15 +9,24 @@ import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ResumeComponent } from './resume/resume.component';
 import { ContactComponent } from './contact/contact.component';
 import { ProjectCardComponent } from './project-card/project-card.component';
+import {ModalModule} from 'ngx-bootstrap/modal';
+import { RecruiterDashboardComponent } from './recruiter-dashboard/recruiter-dashboard.component';
+import { FieldSelectionComponent } from './field-selection/field-selection.component';
+import { WelcomeComponent } from './welcome/welcome.component';
+
 
 @NgModule({
   declarations: [],
   imports: [
-    BrowserModule,PortfolioComponent,ResumeComponent,ContactComponent,
+    BrowserModule,PortfolioComponent,ResumeComponent,ContactComponent, AppRoutingModule,
+    WelcomeComponent,
     HomeComponent,
     TooltipModule.forRoot(),
     AppComponent,
-    AppRoutingModule // <-- Add AppComponent here inside imports
+    AppRoutingModule ,// <-- Add AppComponent here inside imports
+    ModalModule.forRoot(),
+    RecruiterDashboardComponent,
+    FieldSelectionComponent
   ],
   //bootstrap: [AppComponent]
 

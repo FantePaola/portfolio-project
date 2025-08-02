@@ -1,0 +1,49 @@
+.role-selection-container {
+  text-align: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, #fc466b, #3f5efb);
+  min-height: 100vh;
+  color: #fff;
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.roles {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.role-card {
+  background: #ffffff22;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 250px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  backdrop-filter: blur(5px);
+
+  img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+
+  &:hover {
+    transform: translateY(-10px);
+    background: #ffffff44;
+  }
+}

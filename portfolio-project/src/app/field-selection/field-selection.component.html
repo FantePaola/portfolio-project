@@ -1,0 +1,26 @@
+<!-- ✅ Search bar outside the container -->
+<div class="search-bar-container">
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="Search for a field..."
+    class="search-bar"
+  />
+</div>
+
+<!-- Field selection container -->
+<div class="field-selection-container">
+  <h2>Please select a field of work</h2>
+
+  <div *ngFor="let category of filteredFieldsByCategory" class="field-category">
+    <h3>{{ category.category }}</h3>
+
+    <div class="field-list">
+      <button
+        *ngFor="let field of category.fields"
+        (click)="selectField(field)">
+        {{ field }}
+      </button>
+    </div>
+  </div>
+</div>

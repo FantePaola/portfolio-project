@@ -1,0 +1,82 @@
+<div class="job-seeker-container container py-4 px-3 rounded shadow bg-white">
+  <h2 class="mb-4 text-center text-primary">Select Your Preferred Work Type</h2>
+  <div class="work-options d-flex justify-content-center gap-3 mb-4">
+    <label class="form-check-label">
+      <input type="radio" class="form-check-input" name="workType" value="local" [(ngModel)]="workType"> Local
+    </label>
+    <label class="form-check-label">
+      <input type="radio" class="form-check-input" name="workType" value="remote" [(ngModel)]="workType"> Remote
+    </label>
+    <label class="form-check-label">
+      <input type="radio" class="form-check-input" name="workType" value="hybrid" [(ngModel)]="workType"> Hybrid
+    </label>
+  </div>
+
+  <div class="cv-questions section-block mb-4 card card-body border-0 bg-light" *ngIf="workType">
+    <h3 class="mb-3 text-secondary">CV Questions</h3>
+    <div class="mb-3 row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Do you have a CV?
+          <select class="form-select" [(ngModel)]="hasCV">
+            <option value="">--Select--</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Do you want to ameliorate your CV?
+          <select class="form-select" [(ngModel)]="improveCV">
+            <option value="">--Select--</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Do you want a new CV?
+          <select class="form-select" [(ngModel)]="newCV">
+            <option value="">--Select--</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- File Upload -->
+  <div *ngIf="hasCV === 'yes'" class="mb-4">
+    <label class="form-label">Upload your CV:
+      <input type="file" class="form-control" (change)="onFileSelected($event)">
+    </label>
+  </div>
+
+  <!-- CV Editor -->
+  <div *ngIf="hasCV !== 'yes'" class="mb-4">
+    <h3 class="mb-2 text-secondary">Create or Improve Your CV</h3>
+    <textarea [(ngModel)]="cvText" rows="7" class="form-control" placeholder="Write or update your CV here..."></textarea>
+  </div>
+
+  <!-- Field Selection -->
+  <div *ngIf="cvUploaded || cvText" class="mb-4">
+    <h3 class="mb-3 text-secondary">Select Your Field of Work</h3>
+    <div class="field-list d-flex flex-wrap gap-2">
+      <div *ngFor="let field of jobFields"
+           (click)="selectField(field)"
+           class="field-item badge rounded-pill bg-primary text-white px-3 py-2 fs-6"
+           style="cursor:pointer; transition:background 0.3s;"
+           [ngClass]="{'bg-success': selectedField === field}">
+        {{ field }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Email Submission -->
+  <div *ngIf="selectedField" class="mt-4 text-center">
+    <label class="form-label">Enter your Gmail address:
+      <input type="email" class="form-control d-inline-block w-auto ms-2" [(ngModel)]="gmail" placeholder="example@gmail.com">
+    </label>
+    <button class="btn btn-success ms-2" (click)="submitApplication()">Submit</button>
+  </div>
+</div>

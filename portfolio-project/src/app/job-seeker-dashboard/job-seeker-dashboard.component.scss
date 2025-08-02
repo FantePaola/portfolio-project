@@ -1,0 +1,118 @@
+.job-seeker-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2px;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  text-align: center;
+  
+}
+
+.work-options,
+.cv-questions,
+.field-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0.5rem auto;
+  font-weight: 400;
+  justify-content: center;
+}
+
+input[type="radio"],
+input[type="file"],
+input[type="email"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+  background-color: #fff;
+}
+
+.field-list {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.field-item {
+  flex: 1 1 45%;
+  background-color: #e9ecef;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.field-item:hover {
+  background-color: #adb5bd;
+  color: white;
+}
+
+button {
+  display: block;
+  margin: 1rem auto;
+  padding: 0.75rem 1.5rem;
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+.section-block {
+  margin-bottom: 2rem;
+}
+
+.cv-questions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.cv-question label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  gap: 0.5rem;
+}
+
+select {
+  padding: 0.5rem;
+  font-size: 1rem;
+}

@@ -1,0 +1,46 @@
+<div class="recruiter-dashboard-container">
+  <h2>Select Recruitment Type</h2>
+  <div class="recruiter-type-options">
+    <button (click)="selectRecruiterType('person')">Person</button>
+    <button (click)="selectRecruiterType('organization')">Organization</button>
+  </div>
+
+  <!-- Person Form -->
+  <form *ngIf="recruiterType === 'person'" class="form-section">
+    <h3>Personal Recruiter Information</h3>
+    <label>Full Name:
+      <input type="text" [(ngModel)]="person.fullName" name="fullName">
+    </label>
+    <label>Email:
+      <input type="email" [(ngModel)]="person.email" name="personEmail">
+    </label>
+    <label>Phone:
+      <input type="tel" [(ngModel)]="person.phone" name="personPhone">
+    </label>
+    <label>Field of Interest:
+      <input type="text" [(ngModel)]="person.field" name="personField">
+    </label>
+    <button type="button" (click)="submitPersonForm()">Submit</button>
+  </form>
+
+  <!-- Organization Form -->
+  <form *ngIf="recruiterType === 'organization'" class="form-section">
+    <h3>Organization Recruiter Information</h3>
+    <label>Organization Name:
+      <input type="text" [(ngModel)]="organization.name" name="orgName">
+    </label>
+    <label>Contact Email:
+      <input type="email" [(ngModel)]="organization.email" name="orgEmail">
+    </label>
+    <label>Contact Phone:
+      <input type="tel" [(ngModel)]="organization.phone" name="orgPhone">
+    </label>
+    <label>Industry Sector:
+      <input type="text" [(ngModel)]="organization.sector" name="orgSector">
+    </label>
+    <label>Number of Positions:
+      <input type="number" [(ngModel)]="organization.positions" name="orgPositions">
+    </label>
+    <button type="button" (click)="submitOrganizationForm()">Submit</button>
+  </form>
+</div>

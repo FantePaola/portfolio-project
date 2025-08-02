@@ -7,7 +7,7 @@ import { NavComponent } from './nav/nav.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
+  //standalone: true,
   imports: [RouterOutlet, HeaderComponent, NavComponent],  // Add these components here
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
